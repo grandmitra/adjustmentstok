@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Alur Adjustment Stok | Sistem Opname</title>
+    <!-- Google Font & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f4f7fc 0%, #eef2f5 100%);
+            font-family: 'Inter', sans-serif;
+            padding: 24px 16px 56px 16px;
+            min-height: 100vh;
+        }
+
+        /* Container utama responsive */
+        .process-container {
+            max-width: 560px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Header section */
+        .header {
+            text-align: left;
+            margin-bottom: 28px;
+            padding: 0 4px;
+        }
+        .badge-process {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(25, 118, 210, 0.12);
+            backdrop-filter: blur(2px);
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #0a5b9e;
+            margin-bottom: 14px;
+            letter-spacing: 0.3px;
+        }
+        .badge-process i {
+            font-size: 0.8rem;
+        }
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1A2A3F, #1E4A76);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+        .subhead {
+            font-size: 0.9rem;
+            color: #4a627a;
+            line-height: 1.4;
+            border-left: 3px solid #2c7da0;
+            padding-left: 12px;
+            margin-top: 8px;
+        }
+
+        /* Steps wrapper */
+        .steps-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Card step individual */
+        .step-card {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.25s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideFadeUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        .step-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.12);
+            border-color: #cbdde9;
+        }
+
+        /* Animasi bertahap sesuai urutan */
+        .step-card:nth-child(1) { animation-delay: 0.05s; }
+        .step-card:nth-child(2) { animation-delay: 0.12s; }
+        .step-card:nth-child(3) { animation-delay: 0.19s; }
+        .step-card:nth-child(4) { animation-delay: 0.26s; }
+        .step-card:nth-child(5) { animation-delay: 0.33s; }
+        .step-card:nth-child(6) { animation-delay: 0.40s; }
+        .step-card:nth-child(7) { animation-delay: 0.47s; }
+
+        @keyframes slideFadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Inner flex layout untuk ikon + konten */
+        .step-inner {
+            display: flex;
+            gap: 16px;
+            padding: 18px 20px 18px 18px;
+            align-items: flex-start;
+        }
+
+        /* Lingkaran nomor + ikon micro */
+        .step-badge {
+            flex-shrink: 0;
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(125deg, #eef3fc, #e0eaf3);
+            border-radius: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 4px 8px rgba(0,0,0,0.02);
+            border: 1px solid rgba(255,255,255,0.9);
+            transition: all 0.2s;
+        }
+        .step-number {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #1c4e70;
+            line-height: 1;
+        }
+        .step-icon-mini {
+            font-size: 0.7rem;
+            color: #2c7da0;
+            margin-top: 2px;
+        }
+
+        /* Area konten */
+        .step-content {
+            flex: 1;
+        }
+        .step-title {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .step-title h3 {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: #1e2f3e;
+            letter-spacing: -0.2px;
+        }
+        .step-icon-title {
+            color: #2c7da0;
+            font-size: 0.9rem;
+            background: #eef2fa;
+            padding: 4px 8px;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .step-icon-title i {
+            font-size: 0.7rem;
+        }
+        .step-desc {
+            font-size: 0.85rem;
+            line-height: 1.45;
+            color: #3f5568;
+            margin-top: 6px;
+            padding-right: 6px;
+        }
+        .step-desc strong {
+            color: #1a5d7d;
+            font-weight: 600;
+        }
+
+        /* efek discrepancy highlight ringan */
+        .step-card.highlight-discrepancy {
+            border-left: 4px solid #f4a261;
+        }
+
+        /* footer tiny */
+        .footer-note {
+            margin-top: 42px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #6c8eac;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: rgba(255,255,245,0.6);
+            backdrop-filter: blur(4px);
+            padding: 12px 20px;
+            border-radius: 60px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .footer-note i {
+            margin-right: 4px;
+        }
+
+        /* hover pada step menambah gerakan ikon */
+        .step-card:hover .step-badge {
+            transform: scale(0.97);
+            background: linear-gradient(125deg, #e9f0f8, #dce6f0);
+            transition: 0.2s;
+        }
+
+        /* Responsif murni mobile: kecilkan padding */
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 12px 48px 12px;
+            }
+            .step-inner {
+                padding: 14px 16px;
+                gap: 12px;
+            }
+            .step-badge {
+                width: 46px;
+                height: 46px;
+            }
+            .step-number {
+                font-size: 1.2rem;
+            }
+            .step-title h3 {
+                font-size: 1rem;
+            }
+            .step-icon-title {
+                font-size: 0.7rem;
+                padding: 3px 6px;
+            }
+            .step-desc {
+                font-size: 0.8rem;
+            }
+            h1 {
+                font-size: 1.55rem;
+            }
+        }
+
+        /* efek sentuhan tambahan untuk interaksi */
+        @media (hover: hover) {
+            .step-card {
+                transition: transform 0.2s ease, box-shadow 0.25s;
+            }
+        }
+
+        /* sentuhan loading animasi pada titik-titik atau progress? simulasi flow */
+        .pulse-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #2c7da0;
+            border-radius: 50%;
+            margin-left: 6px;
+            animation: pulse 1.2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.4; transform: scale(0.8);}
+            100% { opacity: 1; transform: scale(1);}
+        }
+
+        .mini-indicator {
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.7rem;
+            color: #5f7d9c;
+        }
+    </style>
+</head>
+<body>
+<div class="process-container">
+    <div class="header">
+        <div class="badge-process">
+            <i class="fas fa-warehouse"></i> <span>Stok Opname Cycle</span>
+        </div>
+        <h1>Adjustment Stok<br>Setelah Opname</h1>
+        <div class="subhead">
+            Alur sistematis untuk menyelaraskan stok teori dengan kondisi fisik gudang.
+        </div>
+    </div>
+
+    <div class="steps-wrapper">
+        <!-- 1. Stok counting -->
+        <div class="step-card">
+            <div class="step-inner">
+                <div class="step-badge">
+                    <span class="step-number">01</span>
+                    <i class="fas fa-clipboard-list step-icon-mini"></i>
+                </div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <h3>Stok Counting</h3>
+                        <span class="step-icon-title"><i class="fas fa-calculator"></i> Fisik</span>
+                    </div>
+                    <div class="step-desc">
+                        Petugas gudang melakukan penghitungan langsung barang di lokasi penyimpanan. 
+                        Data dicatat secara realtime menggunakan scanner atau form digital.
+                    </div>
+                    <div class="mini-indicator">
+                        <i class="fas fa-check-circle" style="color:#2a9d8f;"></i> <span>Validasi awal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Compare qty fisik - qty teori -->
+        <div class="step-card">
+            <div class="step-inner">
+                <div class="step-badge">
+                    <span class="step-number">02</span>
+                    <i class="fas fa-chart-line step-icon-mini"></i>
+                </div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <h3>Compare Qty Fisik vs Teori</h3>
+                        <span class="step-icon-title"><i class="fas fa-balance-scale"></i> Matching</span>
+                    </div>
+                    <div class="step-desc">
+                        Sistem membandingkan hasil stok fisik dengan <strong>stok teori (sistem)</strong>. 
+                        Selisih ditampilkan dalam bentuk laporan per SKU per lokasi.
+                    </div>
+                    <div class="mini-indicator">
+                        <i class="fas fa-arrow-right-arrow-left"></i> Analisis perbedaan
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Discrepency -->
+        <div class="step-card">
+            <div class="step-inner">
+                <div class="step-badge">
+                    <span class="step-number">03</span>
+                    <i class="fas fa-exclamation-triangle step-icon-mini"></i>
+                </div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <h3>Discrepancy</h3>
+                        <span class="step-icon-title"><i class="fas fa-chart-simple"></i> Gap</span>
+                    </div>
+                    <div class="step-desc">
+                        Identifikasi <strong>selisih stok (plus/minus)</strong>. Sistem mengkategorikan perbedaan berdasarkan 
+                        nominal, nilai inventori, dan dampak operasional. 
+                    </div>
+                    <div class="mini-indicator">
+                        <span class="pulse-dot"></span> <span style="color:#e76f51;">Temuan mismatch</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Penelusuran -->
+        <div class="step-card">
+            <div class="step-inner">
+                <div class="step-badge">
+                    <span class="step-number">04</span>
+                    <i class="fas fa-search-location step-icon-mini"></i>
+                </div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <h3>Penelusuran</h3>
+                        <span class="step-icon-title"><i class="fas fa-history"></i> Root Cause</span>
+                    </div>
+                    <div class="step-desc">
+                        Investigasi penyebab discrepancy: kesalahan penerimaan, pengiriman ganda, kerusakan, atau human error. 
+                        Sistem menyediakan <strong>riwayat transaksi</strong> untuk audit trail.
+                    </div>
+                    <div class="mini-indicator">
+                        <i class="fas fa-clipboard"></i> Cross-check dokumen
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Pleno -->
+        <div class="step-card">
+            <div class="step-inner">
+                <div class="step-badge">
+                    <span class="step-number">05</span>
+                    <i class="fas fa-users step-icon-mini"></i>
+                </div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <h3>Pleno</h3>
+                        <span class="step-icon-title"><i class="fas fa-gavel"></i> Keputusan</span>
+                    </div>
+                    <div class="step-desc">
+                        Rapat koordinasi tim gudang, inventory control, dan manajemen untuk 
+                        <strong>menyepakati tindak lanjut</strong> (penalty, disposal, atau approval adjustment).
+                    </div>
+                    <div class="mini-indicator">
+                        <i class="fas fa-file-signature"></i> Persetujuan bersama
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Adjust qty teori sesuai fisik -->
+        <div class="step-card">
+            <div class="step-inner">
+                <div class="step-badge">
+                    <span class="step-number">06</span>
+                    <i class="fas fa-edit step-icon-mini"></i>
+                </div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <h3>Adjust Qty Teori → Fisik</h3>
+                        <span class="step-icon-title"><i class="fas fa-sync-alt"></i> Koreksi</span>
+                    </div>
+                    <div class="step-desc">
+                        Sistem melakukan <strong>penyesuaian stok akhir</strong> berdasarkan qty fisik riil. 
+                        Semua jurnal adjustment otomatis terekam, stok sistem disamakan dengan hasil opname.
+                    </div>
+                    <div class="mini-indicator">
+                        <i class="fas fa-database"></i> Update master data
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Random cek Tracing discrepancy -->
+        <div class="step-card">
+            <div class="step-inner">
+                <div class="step-badge">
+                    <span class="step-number">07</span>
+                    <i class="fas fa-dice-d6 step-icon-mini"></i>
+                </div>
+                <div class="step-content">
+                    <div class="step-title">
+                        <h3>Random Cek <span style="font-weight:500">Tracing Discrepancy</span></h3>
+                        <span class="step-icon-title"><i class="fas fa-chalkboard-user"></i> Assurance</span>
+                    </div>
+                    <div class="step-desc">
+                        Pengecekan acak terhadap barang yang sudah di-adjust untuk memastikan tidak ada discrepancy tersembunyi. 
+                        Sistem melakukan <strong>sampling otomatis</strong> dan verifikasi silang.
+                    </div>
+                    <div class="mini-indicator">
+                        <i class="fas fa-chart-line"></i> <strong>Validasi akhir</strong> &nbsp;|&nbsp; <i class="fas fa-check-double"></i> Close loop
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- extra visual: penjelasan singkat + animasi ringan -->
+    <div class="footer-note">
+        <span><i class="fas fa-arrow-trend-down"></i> Stok Teori</span>
+        <i class="fas fa-arrow-right fa-xs"></i>
+        <span><i class="fas fa-arrow-trend-up"></i> Stok Fisik</span>
+        <i class="fas fa-arrow-right fa-xs"></i>
+        <span><i class="fas fa-clipboard-check"></i> Adjustment approved</span>
+    </div>
+</div>
+
+<!-- Tambahan sedikit JS untuk animasi simulasi interaktif (opsional: menunjukkan progress dinamis pada card discrepancy) -->
+<script>
+    (function() {
+        // Sekedar memberikan efek highlight halus pada card "Discrepancy"  (opsional improve pengalaman)
+        const discrepancyCard = document.querySelector('.step-card:nth-child(3)');
+        if(discrepancyCard) {
+            // tambahkan kelas highlight ringan dan pulsasi subtle (tanpa mengganggu user)
+            discrepancyCard.style.transition = "all 0.2s";
+            let pulseCount = 0;
+            // Jeda sebentar setelah load memberi aksen (simple)
+            setTimeout(() => {
+                discrepancyCard.style.boxShadow = "0 0 0 2px rgba(244, 162, 97, 0.3), 0 8px 20px rgba(0,0,0,0.05)";
+                setTimeout(() => {
+                    discrepancyCard.style.boxShadow = "";
+                }, 800);
+            }, 600);
+        }
+
+        // Menambahkan animasi sentuhan untuk "random cek tracing" agar lebih interaktif
+        const randomCard = document.querySelector('.step-card:last-child');
+        if(randomCard) {
+            setInterval(() => {
+                // efek fade micro pada badge saat setiap 8 detik hanya untuk memberi kesan 'cek acak'
+                const badgeIcon = randomCard.querySelector('.step-badge');
+                if(badgeIcon && !randomCard.matches(':hover')) {
+                    badgeIcon.style.transform = "scale(0.96)";
+                    setTimeout(() => {
+                        if(badgeIcon) badgeIcon.style.transform = "";
+                    }, 200);
+                }
+            }, 8000);
+        }
+
+        // opsional: tooltip info sederhana untuk 'discrepancy' mengingatkan user pentingnya penelusuran
+        // purely enhancement
+        console.log("Sistem adjustment stok opname - ready | responsive + animasi");
+    })();
+</script>
+</body>
+</html>
